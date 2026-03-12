@@ -1,0 +1,341 @@
+/* Base Styles & Custom Overrides */
+
+body {
+    cursor: none;
+    /* Hide default cursor */
+}
+
+/* Page Load Animation */
+.animate-page-load {
+    animation: fade-in 1.2s ease-out forwards;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Abstract CSS Animated Background (V3) */
+.lg-orb {
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    mix-blend-mode: screen;
+    animation: orb-float 20s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, #d32f2f 0%, transparent 70%);
+    top: -10vw;
+    left: -20vw;
+    animation-duration: 25s;
+}
+
+.orb-2 {
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, #b71c1c 0%, transparent 70%);
+    bottom: -10vw;
+    right: -10vw;
+    animation-direction: alternate-reverse;
+    animation-duration: 18s;
+}
+
+.orb-3 {
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, #555 0%, transparent 70%);
+    top: 40%;
+    left: 30%;
+    animation-duration: 22s;
+    opacity: 0.1;
+}
+
+@keyframes orb-float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(5vw, 10vh) scale(1.1);
+    }
+
+    100% {
+        transform: translate(-5vw, -5vh) scale(0.9);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #030303;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #222;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d32f2f;
+}
+
+/* Border Text Effect - Outline only */
+.border-text {
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.4);
+    color: transparent;
+}
+
+/* Scanlines Effect for the Hero Section */
+.scanlines {
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0),
+            rgba(255, 255, 255, 0) 50%,
+            rgba(0, 0, 0, 0.2) 50%,
+            rgba(0, 0, 0, 0.2));
+    background-size: 100% 4px;
+}
+
+/* Custom Button Cutout styling */
+.custom-btn {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Glitch Title Animation */
+#glitch-title {
+    position: relative;
+}
+
+#glitch-title::before,
+#glitch-title::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+#glitch-title::before {
+    left: 2px;
+    text-shadow: -2px 0 red;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+#glitch-title::after {
+    left: -2px;
+    text-shadow: -2px 0 blue;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(43px, 9999px, 86px, 0);
+    }
+
+    5% {
+        clip: rect(6px, 9999px, 40px, 0);
+    }
+
+    10% {
+        clip: rect(80px, 9999px, 83px, 0);
+    }
+
+    15% {
+        clip: rect(25px, 9999px, 71px, 0);
+    }
+
+    20% {
+        clip: rect(100px, 9999px, 20px, 0);
+    }
+
+    25% {
+        clip: rect(50px, 9999px, 100px, 0);
+    }
+
+    30% {
+        clip: rect(81px, 9999px, 94px, 0);
+    }
+
+    35% {
+        clip: rect(10px, 9999px, 19px, 0);
+    }
+
+    40% {
+        clip: rect(13px, 9999px, 50px, 0);
+    }
+
+    45% {
+        clip: rect(82px, 9999px, 34px, 0);
+    }
+
+    50% {
+        clip: rect(32px, 9999px, 84px, 0);
+    }
+
+    55% {
+        clip: rect(55px, 9999px, 15px, 0);
+    }
+
+    60% {
+        clip: rect(2px, 9999px, 7px, 0);
+    }
+
+    65% {
+        clip: rect(83px, 9999px, 9px, 0);
+    }
+
+    70% {
+        clip: rect(39px, 9999px, 75px, 0);
+    }
+
+    75% {
+        clip: rect(15px, 9999px, 60px, 0);
+    }
+
+    80% {
+        clip: rect(65px, 9999px, 99px, 0);
+    }
+
+    85% {
+        clip: rect(12px, 9999px, 44px, 0);
+    }
+
+    90% {
+        clip: rect(74px, 9999px, 21px, 0);
+    }
+
+    95% {
+        clip: rect(98px, 9999px, 5px, 0);
+    }
+
+    100% {
+        clip: rect(10px, 9999px, 52px, 0);
+    }
+}
+
+@keyframes glitch-anim2 {
+    0% {
+        clip: rect(86px, 9999px, 20px, 0);
+    }
+
+    5% {
+        clip: rect(34px, 9999px, 5px, 0);
+    }
+
+    10% {
+        clip: rect(12px, 9999px, 99px, 0);
+    }
+
+    15% {
+        clip: rect(75px, 9999px, 40px, 0);
+    }
+
+    20% {
+        clip: rect(5px, 9999px, 83px, 0);
+    }
+
+    25% {
+        clip: rect(83px, 9999px, 10px, 0);
+    }
+
+    30% {
+        clip: rect(50px, 9999px, 25px, 0);
+    }
+
+    35% {
+        clip: rect(21px, 9999px, 94px, 0);
+    }
+
+    40% {
+        clip: rect(10px, 9999px, 71px, 0);
+    }
+
+    45% {
+        clip: rect(99px, 9999px, 15px, 0);
+    }
+
+    50% {
+        clip: rect(44px, 9999px, 84px, 0);
+    }
+
+    55% {
+        clip: rect(60px, 9999px, 34px, 0);
+    }
+
+    60% {
+        clip: rect(9px, 9999px, 50px, 0);
+    }
+
+    65% {
+        clip: rect(7px, 9999px, 75px, 0);
+    }
+
+    70% {
+        clip: rect(39px, 9999px, 12px, 0);
+    }
+
+    75% {
+        clip: rect(83px, 9999px, 65px, 0);
+    }
+
+    80% {
+        clip: rect(15px, 9999px, 86px, 0);
+    }
+
+    85% {
+        clip: rect(52px, 9999px, 2px, 0);
+    }
+
+    90% {
+        clip: rect(20px, 9999px, 83px, 0);
+    }
+
+    95% {
+        clip: rect(71px, 9999px, 100px, 0);
+    }
+
+    100% {
+        clip: rect(40px, 9999px, 55px, 0);
+    }
+}
+
+/* Reveal Animations */
+.reveal-element {
+    opacity: 0;
+    transform: translateY(50px) scale(0.98);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-element.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Link Underlines */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #d32f2f;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
